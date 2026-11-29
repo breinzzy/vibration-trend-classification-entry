@@ -20,9 +20,9 @@ if n>=15 and T[-1]-T[0]>=14:
   if b is None or q>b[0]:b=(q,k,c/k,(S-c)/(n-k))
   c+=F[k]
  q,k,m1,m2=b;D=m2-m1
- P=M(F[:max(1,n//4)]);R=M(F[-max(1,n//4):]);E=M(F[-max(7,n//5):]);pr=M(F[:k])
- pk=max(F[k:]);el=[z for z in F[k:] if z>pr+.25]
- if pk-pr>.35 and E-pr<.35 and pk-E>.25 and len(el)>=6:lab='spike_recovery'
+ w=max(1,n//4);P=M(F[:w]);R=M(F[-w:]);E=M(F[-max(7,n//5):]);pr=M(F[:k])
+ pk=max(F[k:])
+ if pk-pr>.35 and E-pr<.35 and pk-E>.25 and sum(z>pr+.25 for z in F[k:])>=6:lab='spike_recovery'
  elif R-P>.5 and E-M(F[k:(k+n)//2])>.15 and E-pr>.35:lab='sustained_rise'
  elif D>.15:lab='step_stable'
  else:lab='no_change'
